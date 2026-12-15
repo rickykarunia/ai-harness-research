@@ -1,4 +1,4 @@
-# Workflow AI Harness: Agentic AI for Research
+# AI Harness Workflow: Agentic AI for Research
 
 ## Tentang dokumen ini
 
