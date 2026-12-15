@@ -1,11 +1,15 @@
-# Workflow riset dengan Obsidian dan Claude Code (Windows)
+# Workflow AI Harness: Agentic AI for Research
 
 ## Tentang dokumen ini
 
 Dokumen ini memandu Anda memakai template vault riset dari awal.
 
 - **Bagian A**: instalasi. Kerjakan sekali per laptop. Waktu: 45–60 menit.
+
+Panduan ini untuk Windows dan macOS. Langkah yang berbeda di kedua sistem punya blok **Windows** dan blok **Mac**. Kerjakan hanya blok untuk laptop Anda.
 - **Bagian B**: alur kerja riset, dari arah riset sampai bab yang siap ditinjau.
+
+Template ini ada di <https://github.com/rickykarunia/ai-harness-research>. Bila Git, Obsidian, dan Claude Code sudah terpasang, langsung ke [A11. Siapkan vault](#a11-siapkan-vault).
 
 Workflow ini memakai pola LLM Wiki: sumber asli di `1. raw`, sintesis di `2. wiki`, dan hasil akhir di `3. output`. Setiap klaim di hasil akhir dapat ditelusuri ke halaman sumbernya.
 
@@ -15,7 +19,7 @@ Dokumen ini memakai aturan tulis ASD-STE100 yang diadaptasi ke bahasa Indonesia.
 
 | Istilah | Arti dalam dokumen ini |
 | --- | --- |
-| Terminal | Aplikasi Windows Terminal dengan PowerShell. |
+| Terminal | Windows: aplikasi Windows Terminal dengan PowerShell. Mac: aplikasi Terminal bawaan macOS. |
 | Vault | Folder project yang dibuka di Obsidian. |
 | Claude Code | Aplikasi Claude yang berjalan di Terminal. |
 | Sesi Claude | Claude Code yang sedang berjalan setelah Anda mengetik `claude`. |
@@ -37,7 +41,9 @@ Dokumen ini memakai aturan tulis ASD-STE100 yang diadaptasi ke bahasa Indonesia.
 
 Pastikan Anda punya semua item ini:
 
-1. Laptop dengan Windows 10 versi 1809 atau lebih baru, atau Windows 11.
+1. Laptop dengan salah satu sistem ini:
+   - Windows 10 versi 1809 atau lebih baru, atau Windows 11.
+   - macOS 13.0 atau lebih baru. Claude Code tidak berjalan di macOS yang lebih lama.
 2. Akun Claude berbayar: Pro, Max, Team, Enterprise, atau Console.
 3. Koneksi internet yang stabil.
 
@@ -45,15 +51,25 @@ Pastikan Anda punya semua item ini:
 
 ## A2. Buka Terminal
 
+**Windows:**
+
 1. Tekan tombol **Windows**.
 2. Ketik `Terminal`.
 3. Klik **Terminal**.
+
+**Mac:**
+
+1. Tekan **Command + Space**.
+2. Ketik `Terminal`.
+3. Tekan **Return**.
 
 Anda memakai Terminal untuk langkah A3 sampai A10.
 
 ## A3. Instal Git
 
 Git mengunduh plugin dan skill dari GitHub di langkah A9 dan A10. Instal Git sebelum langkah lain.
+
+**Windows:**
 
 1. Ketik perintah ini di Terminal, lalu tekan **Enter**:
 
@@ -72,7 +88,23 @@ Git mengunduh plugin dan skill dari GitHub di langkah A9 dan A10. Instal Git seb
 
 Hasil yang benar: Terminal menampilkan `git version` diikuti nomor versi.
 
+**Mac:**
+
+1. Ketik perintah ini di Terminal, lalu tekan **Return**:
+
+   ```bash
+   xcode-select --install
+   ```
+
+2. Klik **Install** di jendela yang muncul.
+3. Tunggu sampai instalasi selesai.
+4. Ketik `git --version` untuk memeriksa hasil.
+
+> **CATATAN:** Bila Terminal menampilkan pesan bahwa command line tools sudah terpasang, Git sudah ada. Lanjut ke langkah 4.
+
 ## A4. Instal Python
+
+**Windows:**
 
 1. Ketik perintah ini untuk memasang Python install manager:
 
@@ -98,7 +130,27 @@ Hasil yang benar: daftar berisi Python 3.15.
 
 > **CATATAN:** Bila `py` menampilkan pesan "can't open file", hapus aplikasi lama "Python launcher" dari **Settings > Apps > Installed apps**. Lalu ulangi langkah 4.
 
+**Mac:**
+
+1. Buka <https://www.python.org/downloads/macos/> di browser.
+2. Klik installer macOS untuk Python 3.15 versi terbaru.
+3. Buka berkas `.pkg` yang Anda unduh.
+4. Ikuti petunjuk instalasi sampai selesai.
+5. Buka folder **Applications > Python 3.15** di Finder.
+6. Klik dua kali **Install Certificates.command**. Tunggu sampai jendela Terminal yang terbuka selesai bekerja.
+7. Ketik perintah ini di Terminal untuk memeriksa hasil:
+
+   ```bash
+   python3.15 --version
+   ```
+
+Hasil yang benar: Terminal menampilkan `Python 3.15` diikuti nomor versi.
+
+> **CATATAN:** Jangan ubah atau hapus Python bawaan macOS. Python itu dipakai sistem.
+
 ## A5. Instal Pandoc
+
+**Windows:**
 
 1. Ketik perintah ini:
 
@@ -116,19 +168,49 @@ Hasil yang benar: daftar berisi Python 3.15.
 
 Hasil yang benar: baris pertama berisi `pandoc` diikuti nomor versi.
 
+**Mac:**
+
+1. Buka <https://pandoc.org/installing.html> di browser.
+2. Klik tautan unduhan untuk macOS.
+3. Unduh berkas `.pkg` untuk Mac Anda.
+4. Buka berkas `.pkg` itu.
+5. Ikuti petunjuk instalasi sampai selesai.
+6. Tutup Terminal.
+7. Buka Terminal lagi.
+8. Ketik `pandoc --version` untuk memeriksa hasil.
+
+> **CATATAN:** Bila Homebrew sudah terpasang, Anda boleh mengetik `brew install pandoc` sebagai ganti langkah 1–5.
+
 ## A6. Instal Obsidian
+
+**Windows:**
 
 1. Buka <https://obsidian.md/download> di browser.
 2. Klik **Download for Windows**.
 3. Buka berkas `.exe` yang Anda unduh.
 4. Ikuti petunjuk instalasi sampai selesai.
 
+**Mac:**
+
+1. Buka <https://obsidian.md/download> di browser.
+2. Klik tombol unduhan untuk macOS.
+3. Buka berkas `.dmg` yang Anda unduh.
+4. Seret ikon **Obsidian** ke folder **Applications**.
+
 ## A7. Instal Claude Code
 
-1. Ketik perintah ini di Terminal:
+1. Ketik perintah untuk sistem Anda di Terminal.
+
+   Windows:
 
    ```powershell
    irm https://claude.ai/install.ps1 | iex
+   ```
+
+   Mac:
+
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash
    ```
 
 2. Tutup Terminal.
@@ -192,7 +274,7 @@ Dua skill ini memeriksa gaya tulisan di akhir workflow:
 - `humanizer` menyunting teks agar tidak terbaca seperti tulisan AI.
 - `no-ai-slop` mendeteksi pola tulisan AI tanpa menulis ulang teks.
 
-Ketik setiap perintah di bawah ini di Terminal, bukan di sesi Claude.
+Ketik setiap perintah di bawah ini di Terminal, bukan di sesi Claude. Perintah di bawah untuk Windows. Untuk Mac, lihat blok **Mac** di akhir langkah ini.
 
 1. Unduh `humanizer` ke folder skill Claude:
 
@@ -221,27 +303,90 @@ Ketik setiap perintah di bawah ini di Terminal, bukan di sesi Claude.
 
 Hasil yang benar: kedua perintah menampilkan `True`.
 
+**Mac:** ketik perintah ini satu per satu, sebagai ganti langkah 1–4 di atas.
+
+```bash
+mkdir -p ~/.claude/skills ~/git-repo
+git clone https://github.com/blader/humanizer.git ~/.claude/skills/humanizer
+git clone https://github.com/petergyang/no-ai-slop.git ~/git-repo/no-ai-slop
+cp -R ~/git-repo/no-ai-slop/skills/no-ai-slop ~/.claude/skills/no-ai-slop
+ls ~/.claude/skills/humanizer/SKILL.md ~/.claude/skills/no-ai-slop/SKILL.md
+```
+
+Hasil yang benar: perintah terakhir menampilkan dua path berkas `SKILL.md`, tanpa pesan `No such file or directory`.
+
 ## A11. Siapkan vault
 
-> **PERHATIAN:** Jangan simpan vault di folder OneDrive. Folder `Documents` sering disinkronkan ke OneDrive. Sinkronisasi dapat membuat berkas bentrok saat Claude dan Obsidian menulis.
+> **PERHATIAN:** Jangan simpan vault di folder yang disinkronkan otomatis. Di Windows, folder `Documents` sering disinkronkan ke OneDrive. Di Mac, folder `Desktop` dan `Documents` sering disinkronkan ke iCloud Drive. Sinkronisasi dapat membuat berkas bentrok saat Claude dan Obsidian menulis.
 
-1. Buka File Explorer.
-2. Ketik `%USERPROFILE%` di address bar, lalu tekan **Enter**.
-3. Buat folder baru bernama `riset`.
-4. Unduh vault ke folder `riset` dengan salah satu cara:
-   - Clone dengan Git. Buka Terminal di folder `riset`, lalu ketik perintah ini. Ganti `riset-pajak-karbon` dengan nama project Anda.
+1. Buat folder `riset` di folder pengguna Anda.
+   - Windows: buka File Explorer, ketik `%USERPROFILE%` di address bar, tekan **Enter**, lalu buat folder baru bernama `riset`.
+   - Mac: ketik `mkdir ~/riset` di Terminal.
+2. Buka Terminal di folder `riset`.
+   - Windows: klik kanan folder `riset` di File Explorer, lalu klik **Open in Terminal**.
+   - Mac: ketik `cd ~/riset` di Terminal.
+3. Pilih satu cara di bawah: **Cara 1**, **Cara 2**, atau **Cara 3**. Dalam contoh, nama project adalah `riset-pajak-karbon`. Ganti dengan nama project Anda.
 
-     ```powershell
-     git clone https://github.com/rickykarunia/ai-harness-research.git riset-pajak-karbon
-     ```
+### Cara 1: Use this template (disarankan bila Anda punya akun GitHub)
 
-   - Unduh ZIP. Buka <https://github.com/rickykarunia/ai-harness-research>, klik **Code > Download ZIP**, lalu ekstrak berkas itu ke folder `riset`.
-5. Bila Anda memakai ZIP, ganti nama folder `ai-harness-research-main` dengan nama project Anda, misalnya `riset-pajak-karbon`.
-6. Buka Obsidian.
-7. Klik **Open folder as vault**.
-8. Pilih folder project Anda.
-9. Di Obsidian, buka **Settings > Core plugins**.
-10. Pastikan **Bases**, **Graph view**, dan **Backlinks** aktif.
+Cara ini membuat repositori baru milik Anda sendiri. Riwayat dan perubahan Anda terpisah dari template.
+
+1. Buka <https://github.com/rickykarunia/ai-harness-research> di browser.
+2. Masuk ke akun GitHub Anda.
+3. Klik **Use this template > Create a new repository**.
+4. Isi **Repository name** dengan nama project Anda, misalnya `riset-pajak-karbon`.
+5. Pilih **Private**.
+6. Klik **Create repository**.
+7. Di halaman repositori baru, klik **Code**, lalu salin URL HTTPS.
+8. Buka Terminal di folder `riset`, lalu ketik perintah ini. Ganti URL dengan URL yang Anda salin.
+
+   ```powershell
+   git clone https://github.com/<akun-anda>/riset-pajak-karbon.git
+   ```
+
+> **CATATAN:** Pilih **Private** karena vault akan berisi rencana riset Anda. Berkas di `1. raw`, `3. output`, dan `analisis` tidak ikut ter-push ke GitHub, karena `.gitignore` mengecualikannya. Simpan cadangan berkas itu di tempat lain.
+
+### Cara 2: Clone langsung
+
+Pakai cara ini bila Anda tidak punya akun GitHub tetapi Git sudah terpasang.
+
+1. Buka Terminal di folder `riset`.
+2. Ketik perintah ini:
+
+   ```powershell
+   git clone https://github.com/rickykarunia/ai-harness-research.git riset-pajak-karbon
+   ```
+
+3. Masuk ke folder project:
+
+   ```powershell
+   cd riset-pajak-karbon
+   ```
+
+4. Putuskan sambungan ke template:
+
+   ```powershell
+   git remote remove origin
+   ```
+
+> **CATATAN:** Langkah 4 mencegah `git push` mengarah ke repositori template. Anda tidak punya izin menulis ke repositori template.
+
+### Cara 3: Unduh ZIP
+
+Pakai cara ini bila Anda tidak memakai Git untuk vault.
+
+1. Buka <https://github.com/rickykarunia/ai-harness-research> di browser.
+2. Klik **Code > Download ZIP**.
+3. Ekstrak berkas ZIP ke folder `riset`.
+4. Ganti nama folder `ai-harness-research-main` dengan nama project Anda, misalnya `riset-pajak-karbon`.
+
+### Buka vault di Obsidian
+
+1. Buka Obsidian.
+2. Klik **Open folder as vault**.
+3. Pilih folder project Anda, misalnya `%USERPROFILE%\riset\riset-pajak-karbon` (Windows) atau `~/riset/riset-pajak-karbon` (Mac).
+4. Di Obsidian, buka **Settings > Core plugins**.
+5. Pastikan **Bases**, **Graph view**, dan **Backlinks** aktif.
 
 > **PERHATIAN:** Jangan ubah, ganti nama, atau hapus berkas di folder `1. raw`. Folder `1. raw` adalah bukti asli.
 
@@ -252,12 +397,13 @@ Jalankan setiap perintah ini di Terminal. Bandingkan hasilnya dengan kolom kanan
 | Perintah | Hasil yang benar |
 | --- | --- |
 | `git --version` | `git version ...` |
-| `py list` | Daftar berisi Python 3.15 |
+| `py list` (Windows) atau `python3.15 --version` (Mac) | Python 3.15 |
 | `pandoc --version` | `pandoc ...` |
 | `claude --version` | `... (Claude Code)` |
 | `claude plugin list` | Tiga plugin dari A9 |
-| `Test-Path "$HOME\.claude\skills\humanizer\SKILL.md"` | `True` |
-| `Test-Path "$HOME\.claude\skills\no-ai-slop\SKILL.md"` | `True` |
+| `Test-Path "$HOME\.claude\skills\humanizer\SKILL.md"` (Windows) | `True` |
+| `Test-Path "$HOME\.claude\skills\no-ai-slop\SKILL.md"` (Windows) | `True` |
+| `ls ~/.claude/skills/*/SKILL.md` (Mac) | Path `SKILL.md` untuk `humanizer` dan `no-ai-slop` |
 
 Bila satu baris gagal, lihat bagian **Masalah dan solusi** di akhir dokumen.
 
@@ -303,10 +449,10 @@ Ikuti aturan Wawancara grill-me di CLAUDE.md. Ulangi pertanyaan tanpa rekomendas
 ## B1. Mulai
 
 1. Buka vault project Anda di Obsidian.
-2. Buka folder project di File Explorer.
-3. Klik kanan di area kosong folder.
-4. Klik **Open in Terminal**.
-5. Ketik `claude`, lalu tekan **Enter**.
+2. Buka Terminal di folder project.
+   - Windows: buka folder project di File Explorer, klik kanan di area kosong folder, lalu klik **Open in Terminal**.
+   - Mac: ketik `cd ~/riset/riset-pajak-karbon` di Terminal. Ganti nama folder dengan nama project Anda.
+3. Ketik `claude`, lalu tekan **Enter**.
 
 > **CATATAN:** Workflow ini memakai Obsidian Desktop. Obsidian dan Claude Code membuka folder yang sama. Jangan sunting catatan di Obsidian saat Claude sedang menulis catatan itu. Tunggu sampai Claude selesai.
 
@@ -609,10 +755,10 @@ Tujuan: menyiapkan bukti yang tidak berasal dari paper. Kerjakan bagian yang ses
 
 ### B11c. Siapkan data kuantitatif
 
-> **PERHATIAN:** Data terbatas tidak boleh disimpan di vault. Data terbatas adalah data yang memuat identitas orang atau perusahaan, data internal instansi, atau data yang dilarang keluar dari instansi. Simpan data itu di folder lain, misalnya `%USERPROFILE%\riset\data-terbatas`. Jalankan analisis di folder itu. Simpan hanya tabel hasil agregat ke `1. raw\hasil` (B11e).
+> **PERHATIAN:** Data terbatas tidak boleh disimpan di vault. Data terbatas adalah data yang memuat identitas orang atau perusahaan, data internal instansi, atau data yang dilarang keluar dari instansi. Simpan data itu di folder lain, misalnya `%USERPROFILE%\riset\data-terbatas` (Windows) atau `~/riset/data-terbatas` (Mac). Jalankan analisis di folder itu. Simpan hanya tabel hasil agregat ke `1. raw/hasil` (B11e).
 
 1. Buat folder `data` di dalam folder `1. raw`.
-2. Simpan berkas data asli ke `1. raw\data`.
+2. Simpan berkas data asli ke `1. raw/data`.
 3. Simpan codebook atau dokumentasi dari penyedia data ke folder yang sama.
 
    > **PERHATIAN:** Jangan buka lalu simpan ulang berkas data di Excel. Excel dapat mengubah format tanggal dan angka.
@@ -641,7 +787,7 @@ Tujuan: menyiapkan bukti yang tidak berasal dari paper. Kerjakan bagian yang ses
 > **PERHATIAN:** Anonimkan transkrip sebelum transkrip masuk ke vault. Claude membaca isi vault. Pastikan formulir persetujuan informan mengizinkan pemrosesan dengan alat AI bila aturan etik kampus mengharuskannya.
 
 1. Anonimkan transkrip di luar vault. Ganti nama orang, nama instansi, dan detail yang dapat mengenali informan dengan kode, misalnya `Informan A`.
-2. Simpan setiap transkrip sebagai berkas `.md` di folder `analisis\transkrip-siap`.
+2. Simpan setiap transkrip sebagai berkas `.md` di folder `analisis/transkrip-siap`.
 3. Ketik perintah ini:
 
    ```text
@@ -651,7 +797,7 @@ Tujuan: menyiapkan bukti yang tidak berasal dari paper. Kerjakan bagian yang ses
 4. Buka satu transkrip.
 5. Pastikan teksnya tidak berubah dan setiap paragraf berakhir dengan ID, misalnya `^w1-012`.
 6. Buat folder `transkrip` di dalam folder `1. raw`.
-7. Salin semua transkrip ke `1. raw\transkrip`.
+7. Salin semua transkrip ke `1. raw/transkrip`.
 8. Ketik perintah ini:
 
    ```text
@@ -663,10 +809,10 @@ Tujuan: menyiapkan bukti yang tidak berasal dari paper. Kerjakan bagian yang ses
 
 ### B11e. Bekukan hasil analisis kuantitatif
 
-1. Buka keluaran program di folder `analisis\hasil`.
+1. Buka keluaran program di folder `analisis/hasil`.
 2. Periksa angka di keluaran itu dengan tampilan hasil di program statistik Anda.
 3. Buat folder `hasil` di dalam folder `1. raw`.
-4. Salin hasil final ke `1. raw\hasil`. Beri tanggal di depan nama berkas, misalnya `2026-12-13-regresi-utama.md`.
+4. Salin hasil final ke `1. raw/hasil`. Beri tanggal di depan nama berkas, misalnya `2026-12-13-regresi-utama.md`.
 5. Ketik perintah ini:
 
    ```text
@@ -684,9 +830,11 @@ Tujuan: menyiapkan bukti yang tidak berasal dari paper. Kerjakan bagian yang ses
 | Masalah | Penyebab | Solusi |
 | --- | --- | --- |
 | `git`, `py`, `pandoc`, atau `claude` tidak dikenali | Terminal belum memuat PATH baru | Tutup Terminal. Buka Terminal lagi. |
-| `py` menampilkan "can't open file" | Python launcher lama masih terpasang | Hapus "Python launcher" dari **Installed apps**. |
+| `py` menampilkan "can't open file" (Windows) | Python launcher lama masih terpasang | Hapus "Python launcher" dari **Installed apps**. |
+| `python3.15` tidak dikenali (Mac) | Installer Python belum selesai, atau Terminal belum dibuka ulang | Tutup Terminal. Buka Terminal lagi. Bila masih gagal, ulangi A4. |
 | Claude Code menolak login | Akun tidak berbayar | Pakai akun Pro, Max, Team, Enterprise, atau Console. |
-| Claude menampilkan "Invalid API key" padahal Anda sudah login | Variabel `ANTHROPIC_API_KEY` ada di Windows. Claude memakai variabel ini, bukan login Anda. | Di Terminal, ketik `[Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", $null, "User")`. Tutup Terminal. Buka Terminal lagi. Lakukan ini hanya bila Anda tidak memakai API key untuk alat lain. |
+| Claude menampilkan "Invalid API key" padahal Anda sudah login (Windows) | Variabel `ANTHROPIC_API_KEY` ada di Windows. Claude memakai variabel ini, bukan login Anda. | Di Terminal, ketik `[Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", $null, "User")`. Tutup Terminal. Buka Terminal lagi. Lakukan ini hanya bila Anda tidak memakai API key untuk alat lain. |
+| Claude menampilkan "Invalid API key" padahal Anda sudah login (Mac) | Baris `export ANTHROPIC_API_KEY=...` ada di `~/.zshrc`. Claude memakai variabel ini, bukan login Anda. | Hapus baris itu dari `~/.zshrc`. Tutup Terminal. Buka Terminal lagi. Lakukan ini hanya bila Anda tidak memakai API key untuk alat lain. |
 | Skill tidak muncul saat mengetik `/` | Sesi dibuka sebelum plugin atau skill terpasang | Ketik `/exit`. Ketik `claude` lagi. |
 | `git clone` menampilkan "already exists" | Folder tujuan sudah ada dari percobaan sebelumnya | Lanjutkan ke langkah berikutnya. Skill sudah terunduh. |
 | `/plugin marketplace add` gagal | Git belum terpasang, atau Terminal belum dibuka ulang | Ulangi langkah A3. Buka Terminal baru. Ketik `claude` lagi. |
