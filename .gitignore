@@ -1,0 +1,11 @@
+# Status tab Obsidian per pengguna
+.obsidian/workspace*.json
+
+# Data riset pengguna: jangan ikut ter-push saat repo ini dipakai
+1. raw/*
+!1. raw/.gitkeep
+3. output/*
+!3. output/.gitkeep
+analisis/*/*
+!analisis/*/.gitkeep
+.loop/

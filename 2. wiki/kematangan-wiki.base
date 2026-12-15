@@ -1,0 +1,61 @@
+formulas:
+  jumlah_sumber: if(sumber, sumber.length, 0)
+  jumlah_backlink: file.backlinks.length
+properties:
+  formula.jumlah_sumber:
+    displayName: Jumlah sumber
+  formula.jumlah_backlink:
+    displayName: Backlink
+views:
+  - type: table
+    name: Cakupan per bab
+    filters:
+      and:
+        - file.inFolder("2. wiki")
+        - file.ext == "md"
+        - type
+    groupBy:
+      property: bab
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - rq
+      - confidence
+      - formula.jumlah_sumber
+      - formula.jumlah_backlink
+      - updated
+    sort:
+      - property: formula.jumlah_backlink
+        direction: DESC
+  - type: table
+    name: Belum matang
+    filters:
+      and:
+        - file.inFolder("2. wiki")
+        - file.ext == "md"
+        - type
+        - or:
+            - formula.jumlah_sumber == 0
+            - formula.jumlah_backlink == 0
+            - confidence == "Guessing"
+    order:
+      - file.name
+      - bab
+      - formula.jumlah_sumber
+      - formula.jumlah_backlink
+      - confidence
+  - type: table
+    name: Raw belum dirujuk wiki
+    filters:
+      and:
+        - file.inFolder("1. raw")
+        - or:
+            - file.ext == "pdf"
+            - file.ext == "md"
+            - file.ext == "csv"
+            - file.ext == "xlsx"
+        - formula.jumlah_backlink == 0
+    order:
+      - file.name
+      - formula.jumlah_backlink
