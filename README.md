@@ -5,11 +5,11 @@
 Dokumen ini memandu Anda memakai template vault riset dari awal.
 
 - **Bagian A**: instalasi. Kerjakan sekali per laptop. Waktu: 45–60 menit.
-
-Panduan ini untuk Windows dan macOS. Langkah yang berbeda di kedua sistem punya blok **Windows** dan blok **Mac**. Kerjakan hanya blok untuk laptop Anda.
 - **Bagian B**: alur kerja riset, dari arah riset sampai bab yang siap ditinjau.
 
-Template ini ada di <https://github.com/rickykarunia/ai-harness-research>. Bila Git, Obsidian, dan Claude Code sudah terpasang, langsung ke [A11. Siapkan vault](#a11-siapkan-vault).
+Panduan ini untuk Windows dan macOS. Langkah yang berbeda di kedua sistem punya blok **Windows** dan blok **Mac**. Kerjakan hanya blok untuk laptop Anda.
+
+Template ini ada di [https://github.com/rickykarunia/ai-harness-research](https://github.com/rickykarunia/ai-harness-research). Bila Git, Obsidian, dan Claude Code sudah terpasang, langsung ke [A11. Siapkan vault](#a11-siapkan-vault).
 
 Workflow ini memakai pola LLM Wiki: sumber asli di `1. raw`, sintesis di `2. wiki`, dan hasil akhir di `3. output`. Setiap klaim di hasil akhir dapat ditelusuri ke halaman sumbernya.
 
@@ -17,20 +17,20 @@ Dokumen ini memakai aturan tulis ASD-STE100 yang diadaptasi ke bahasa Indonesia.
 
 ## Istilah
 
-| Istilah | Arti dalam dokumen ini |
-| --- | --- |
-| Terminal | Windows: aplikasi Windows Terminal dengan PowerShell. Mac: aplikasi Terminal bawaan macOS. |
-| Vault | Folder project yang dibuka di Obsidian. |
-| Claude Code | Aplikasi Claude yang berjalan di Terminal. |
-| Sesi Claude | Claude Code yang sedang berjalan setelah Anda mengetik `claude`. |
-| Plugin Claude Code | Paket tambahan untuk Claude. Satu plugin berisi satu atau lebih skill. Dipasang dari GitHub di langkah A9. |
-| Plugin Obsidian | Fitur tambahan untuk aplikasi Obsidian. *Core plugin* sudah ada di Obsidian dan hanya perlu diaktifkan. Workflow ini memakai core plugin **Bases**, **Graph view**, dan **Backlinks**. Anda tidak perlu memasang plugin Obsidian dari GitHub. |
-| Skill | Instruksi kerja yang Anda panggil dengan `/nama-skill`. |
-| Repositori GitHub | Folder kode di situs GitHub. Plugin dan skill di dokumen ini berasal dari repositori GitHub. |
-| `1. raw/` | Folder sumber asli. Isinya tidak boleh diubah. |
-| `2. wiki/` | Folder halaman sintesis. Claude menulis dan memelihara folder ini. |
-| `3. output/` | Folder hasil akhir, misalnya Bab 1. |
-| `analisis/` | Folder kerja untuk script, data olahan, keluaran program statistik, dan transkrip yang sedang disiapkan. Isinya bukan bukti sampai Anda membekukannya ke `1. raw/`. |
+| Istilah                  | Arti dalam dokumen ini                                                                                                                                                                                                                                             |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Terminal                 | Windows: aplikasi Windows Terminal dengan PowerShell. Mac: aplikasi Terminal bawaan macOS.                                                                                                                                                                         |
+| Vault                    | Folder project yang dibuka di Obsidian.                                                                                                                                                                                                                            |
+| Claude Code              | Aplikasi Claude yang berjalan di Terminal.                                                                                                                                                                                                                         |
+| Sesi Claude              | Claude Code yang sedang berjalan setelah Anda mengetik `claude`.                                                                                                                                                                                                 |
+| Plugin Claude Code       | Paket tambahan untuk Claude. Satu plugin berisi satu atau lebih skill. Dipasang dari GitHub di langkah A9.                                                                                                                                                         |
+| Plugin Obsidian          | Fitur tambahan untuk aplikasi Obsidian. *Core plugin* sudah ada di Obsidian dan hanya perlu diaktifkan. Workflow ini memakai core plugin **Bases**, **Graph view**, dan **Backlinks**. Anda tidak perlu memasang plugin Obsidian dari GitHub.  |
+| Skill                    | Instruksi kerja yang Anda panggil dengan `/nama-skill`.                                                                                                                                                                                                          |
+| Repositori GitHub        | Folder kode di situs GitHub. Plugin dan skill di dokumen ini berasal dari repositori GitHub.                                                                                                                                                                       |
+| `1. raw/`              | Folder sumber asli. Isinya tidak boleh diubah.                                                                                                                                                                                                                     |
+| `2. wiki/`             | Folder halaman sintesis. Claude menulis dan memelihara folder ini.                                                                                                                                                                                                 |
+| `3. output/`           | Folder hasil akhir, misalnya Bab 1.                                                                                                                                                                                                                                |
+| `analisis/`            | Folder kerja untuk script, data olahan, keluaran program statistik, dan transkrip yang sedang disiapkan. Isinya bukan bukti sampai Anda membekukannya ke `1. raw/`.                                                                                              |
 | `kematangan-wiki.base` | Tabel Obsidian Bases yang menampilkan halaman wiki per bab. Tabel ini menandai halaman tanpa sumber, halaman tanpa tautan masuk, halaman berstatus `Guessing`, dan berkas di `1. raw/` (PDF, data, hasil, transkrip) yang belum dirujuk halaman wiki mana pun. |
 
 ---
@@ -132,7 +132,7 @@ Hasil yang benar: daftar berisi Python 3.15.
 
 **Mac:**
 
-1. Buka <https://www.python.org/downloads/macos/> di browser.
+1. Buka [https://www.python.org/downloads/macos/](https://www.python.org/downloads/macos/) di browser.
 2. Klik installer macOS untuk Python 3.15 versi terbaru.
 3. Buka berkas `.pkg` yang Anda unduh.
 4. Ikuti petunjuk instalasi sampai selesai.
@@ -170,7 +170,7 @@ Hasil yang benar: baris pertama berisi `pandoc` diikuti nomor versi.
 
 **Mac:**
 
-1. Buka <https://pandoc.org/installing.html> di browser.
+1. Buka [https://pandoc.org/installing.html](https://pandoc.org/installing.html) di browser.
 2. Klik tautan unduhan untuk macOS.
 3. Unduh berkas `.pkg` untuk Mac Anda.
 4. Buka berkas `.pkg` itu.
@@ -185,14 +185,14 @@ Hasil yang benar: baris pertama berisi `pandoc` diikuti nomor versi.
 
 **Windows:**
 
-1. Buka <https://obsidian.md/download> di browser.
+1. Buka [https://obsidian.md/download](https://obsidian.md/download) di browser.
 2. Klik **Download for Windows**.
 3. Buka berkas `.exe` yang Anda unduh.
 4. Ikuti petunjuk instalasi sampai selesai.
 
 **Mac:**
 
-1. Buka <https://obsidian.md/download> di browser.
+1. Buka [https://obsidian.md/download](https://obsidian.md/download) di browser.
 2. Klik tombol unduhan untuk macOS.
 3. Buka berkas `.dmg` yang Anda unduh.
 4. Seret ikon **Obsidian** ke folder **Applications**.
@@ -325,23 +325,23 @@ Hasil yang benar: perintah terakhir menampilkan dua path berkas `SKILL.md`, tanp
 2. Buka Terminal di folder `riset`.
    - Windows: klik kanan folder `riset` di File Explorer, lalu klik **Open in Terminal**.
    - Mac: ketik `cd ~/riset` di Terminal.
-3. Pilih satu cara di bawah: **Cara 1**, **Cara 2**, atau **Cara 3**. Dalam contoh, nama project adalah `riset-pajak-karbon`. Ganti dengan nama project Anda.
+3. Pilih satu cara di bawah: **Cara 1**, **Cara 2**, atau **Cara 3**. Dalam contoh, nama project adalah `nama-project-anda`. Ganti dengan nama project Anda.
 
 ### Cara 1: Use this template (disarankan bila Anda punya akun GitHub)
 
 Cara ini membuat repositori baru milik Anda sendiri. Riwayat dan perubahan Anda terpisah dari template.
 
-1. Buka <https://github.com/rickykarunia/ai-harness-research> di browser.
+1. Buka [https://github.com/rickykarunia/ai-harness-research](https://github.com/rickykarunia/ai-harness-research) di browser.
 2. Masuk ke akun GitHub Anda.
 3. Klik **Use this template > Create a new repository**.
-4. Isi **Repository name** dengan nama project Anda, misalnya `riset-pajak-karbon`.
+4. Isi **Repository name** dengan nama project Anda, misalnya `nama-project-anda`.
 5. Pilih **Private**.
 6. Klik **Create repository**.
 7. Di halaman repositori baru, klik **Code**, lalu salin URL HTTPS.
 8. Buka Terminal di folder `riset`, lalu ketik perintah ini. Ganti URL dengan URL yang Anda salin.
 
    ```powershell
-   git clone https://github.com/<akun-anda>/riset-pajak-karbon.git
+   git clone https://github.com/<akun-anda>/nama-project-anda.git
    ```
 
 > **CATATAN:** Pilih **Private** karena vault akan berisi rencana riset Anda. Berkas di `1. raw`, `3. output`, dan `analisis` tidak ikut ter-push ke GitHub, karena `.gitignore` mengecualikannya. Simpan cadangan berkas itu di tempat lain.
@@ -354,13 +354,13 @@ Pakai cara ini bila Anda tidak punya akun GitHub tetapi Git sudah terpasang.
 2. Ketik perintah ini:
 
    ```powershell
-   git clone https://github.com/rickykarunia/ai-harness-research.git riset-pajak-karbon
+   git clone https://github.com/rickykarunia/ai-harness-research.git nama-project-anda
    ```
 
 3. Masuk ke folder project:
 
    ```powershell
-   cd riset-pajak-karbon
+   cd nama-project-anda
    ```
 
 4. Putuskan sambungan ke template:
@@ -375,16 +375,16 @@ Pakai cara ini bila Anda tidak punya akun GitHub tetapi Git sudah terpasang.
 
 Pakai cara ini bila Anda tidak memakai Git untuk vault.
 
-1. Buka <https://github.com/rickykarunia/ai-harness-research> di browser.
+1. Buka [https://github.com/rickykarunia/ai-harness-research](https://github.com/rickykarunia/ai-harness-research) di browser.
 2. Klik **Code > Download ZIP**.
 3. Ekstrak berkas ZIP ke folder `riset`.
-4. Ganti nama folder `ai-harness-research-main` dengan nama project Anda, misalnya `riset-pajak-karbon`.
+4. Ganti nama folder `ai-harness-research-main` dengan nama project Anda, misalnya `nama-project-anda`.
 
 ### Buka vault di Obsidian
 
 1. Buka Obsidian.
 2. Klik **Open folder as vault**.
-3. Pilih folder project Anda, misalnya `%USERPROFILE%\riset\riset-pajak-karbon` (Windows) atau `~/riset/riset-pajak-karbon` (Mac).
+3. Pilih folder project Anda, misalnya `%USERPROFILE%\riset\nama-project-anda` (Windows) atau `~/riset/nama-project-anda` (Mac).
 4. Di Obsidian, buka **Settings > Core plugins**.
 5. Pastikan **Bases**, **Graph view**, dan **Backlinks** aktif.
 
@@ -394,16 +394,16 @@ Pakai cara ini bila Anda tidak memakai Git untuk vault.
 
 Jalankan setiap perintah ini di Terminal. Bandingkan hasilnya dengan kolom kanan.
 
-| Perintah | Hasil yang benar |
-| --- | --- |
-| `git --version` | `git version ...` |
-| `py list` (Windows) atau `python3.15 --version` (Mac) | Python 3.15 |
-| `pandoc --version` | `pandoc ...` |
-| `claude --version` | `... (Claude Code)` |
-| `claude plugin list` | Tiga plugin dari A9 |
-| `Test-Path "$HOME\.claude\skills\humanizer\SKILL.md"` (Windows) | `True` |
-| `Test-Path "$HOME\.claude\skills\no-ai-slop\SKILL.md"` (Windows) | `True` |
-| `ls ~/.claude/skills/*/SKILL.md` (Mac) | Path `SKILL.md` untuk `humanizer` dan `no-ai-slop` |
+| Perintah                                                           | Hasil yang benar                                         |
+| ------------------------------------------------------------------ | -------------------------------------------------------- |
+| `git --version`                                                  | `git version ...`                                      |
+| `py list` (Windows) atau `python3.15 --version` (Mac)          | Python 3.15                                              |
+| `pandoc --version`                                               | `pandoc ...`                                           |
+| `claude --version`                                               | `... (Claude Code)`                                    |
+| `claude plugin list`                                             | Tiga plugin dari A9                                      |
+| `Test-Path "$HOME\.claude\skills\humanizer\SKILL.md"` (Windows)  | `True`                                                 |
+| `Test-Path "$HOME\.claude\skills\no-ai-slop\SKILL.md"` (Windows) | `True`                                                 |
+| `ls ~/.claude/skills/*/SKILL.md` (Mac)                           | Path `SKILL.md` untuk `humanizer` dan `no-ai-slop` |
 
 Bila satu baris gagal, lihat bagian **Masalah dan solusi** di akhir dokumen.
 
@@ -413,26 +413,26 @@ Bila satu baris gagal, lihat bagian **Masalah dan solusi** di akhir dokumen.
 
 ## Alur workflow
 
-| Langkah | Kegiatan | Perintah utama | Perintah ARS opsional | Hasil |
-| --- | --- | --- | --- | --- |
-| B2 | Sepakati arah awal | `/grill` (grill-me) | — | `project-context.md`: poin 1–8 + scope, status `sementara` |
-| B3 | Cari paper | `/ars-3w` | — | `kandidat-paper.md`: kandidat ber-DOI |
-| B3 | Unduh PDF | Anda, lewat browser | — | `1. raw/`: sumber asli |
-| B4 | Scan 3W teks lengkap | `scan 3W` | — | Ringkasan per paper + `sintesis-3w.md` |
-| B5 | Finalkan arah riset | `/grill` (grill-me) | — | `project-context.md`: ketujuh poin `final` |
-| B5 | Susun bab | `/ars-plan` | — | **Rencana output** di `project-context.md` |
-| B5 | Kerangka naskah | `/ars-outline` | — | `kerangka-naskah.md` + gap di Gap backlog |
-| B5 | Peta bukti per bab | `/grill` (grill-me) | — | `peta-bukti.md` |
-| B6 | Ingest | `ingest <berkas>` | `/ars-lit-review`: bab tinjauan pustaka | Halaman konsep di `2. wiki/` |
-| B7 | Periksa kematangan wiki | `lint bab <n>` + Bases + `/grill` | — | Keputusan "wiki matang" |
-| B8 | PLAN | `Jalankan fase PLAN ...` | — | `.loop/bab-<n>/plan.md` |
-| B8 | ACT | `Jalankan fase ACT ...` | — | `3. output/bab-<n>.md` |
-| B8 | REVIEW | `/ars-reviewer quick` (Bab 3: `methodology-focus`) | — | `.loop/bab-<n>/critique.md` |
-| B8 | VERIFY | `Jalankan fase VERIFY ...` | `/ars-citation-check`: daftar pustaka | `.loop/bab-<n>/verify.md` |
-| B8 | FINISH | `/humanizer`, `/no-ai-slop`, `pandoc` | `/ars-format-convert`: LaTeX/PDF | `3. output/bab-<n>.md` + `.docx` |
-| B9 | Return leg | `Tulis return leg ...` | — | Gap dan keputusan kembali ke `2. wiki/` |
-| B11 | Persiapan Bab 2–4 | `/grill` (grill-me) + perintah B11 | — | Poin 3a dan 8 `final`; data, hasil beku, atau transkrip di `1. raw/` |
-| Setelah semua bab | Naskah lengkap dan revisi | — | `/ars-reviewer`, `/ars-abstract`, `/ars-disclosure`, `/ars-revision-coach`, `/ars-revision`, `/ars-rebuttal-audit` | Lihat B10 |
+| Langkah           | Kegiatan                  | Perintah utama                                         | Perintah ARS opsional                                                                                                          | Hasil                                                                    |
+| ----------------- | ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| B2                | Sepakati arah awal        | `/grill` (grill-me)                                  | —                                                                                                                             | `project-context.md`: poin 1–8 + scope, status `sementara`          |
+| B3                | Cari paper                | `/ars-3w`                                            | —                                                                                                                             | `kandidat-paper.md`: kandidat ber-DOI                                  |
+| B3                | Unduh PDF                 | Anda, lewat browser                                    | —                                                                                                                             | `1. raw/`: sumber asli                                                 |
+| B4                | Scan 3W teks lengkap      | `scan 3W`                                            | —                                                                                                                             | Ringkasan per paper + `sintesis-3w.md`                                 |
+| B5                | Finalkan arah riset       | `/grill` (grill-me)                                  | —                                                                                                                             | `project-context.md`: ketujuh poin `final`                           |
+| B5                | Susun bab                 | `/ars-plan`                                          | —                                                                                                                             | **Rencana output** di `project-context.md`                       |
+| B5                | Kerangka naskah           | `/ars-outline`                                       | —                                                                                                                             | `kerangka-naskah.md` + gap di Gap backlog                              |
+| B5                | Peta bukti per bab        | `/grill` (grill-me)                                  | —                                                                                                                             | `peta-bukti.md`                                                        |
+| B6                | Ingest                    | `ingest <berkas>`                                    | `/ars-lit-review`: bab tinjauan pustaka                                                                                      | Halaman konsep di `2. wiki/`                                           |
+| B7                | Periksa kematangan wiki   | `lint bab <n>` + Bases + `/grill`                  | —                                                                                                                             | Keputusan "wiki matang"                                                  |
+| B8                | PLAN                      | `Jalankan fase PLAN ...`                             | —                                                                                                                             | `.loop/bab-<n>/plan.md`                                                |
+| B8                | ACT                       | `Jalankan fase ACT ...`                              | —                                                                                                                             | `3. output/bab-<n>.md`                                                 |
+| B8                | REVIEW                    | `/ars-reviewer quick` (Bab 3: `methodology-focus`) | —                                                                                                                             | `.loop/bab-<n>/critique.md`                                            |
+| B8                | VERIFY                    | `Jalankan fase VERIFY ...`                           | `/ars-citation-check`: daftar pustaka                                                                                        | `.loop/bab-<n>/verify.md`                                              |
+| B8                | FINISH                    | `/humanizer`, `/no-ai-slop`, `pandoc`            | `/ars-format-convert`: LaTeX/PDF                                                                                             | `3. output/bab-<n>.md` + `.docx`                                     |
+| B9                | Return leg                | `Tulis return leg ...`                               | —                                                                                                                             | Gap dan keputusan kembali ke `2. wiki/`                                |
+| B11               | Persiapan Bab 2–4        | `/grill` (grill-me) + perintah B11                   | —                                                                                                                             | Poin 3a dan 8 `final`; data, hasil beku, atau transkrip di `1. raw/` |
+| Setelah semua bab | Naskah lengkap dan revisi | —                                                     | `/ars-reviewer`, `/ars-abstract`, `/ars-disclosure`, `/ars-revision-coach`, `/ars-revision`, `/ars-rebuttal-audit` | Lihat B10                                                                |
 
 Langkah B2–B4 dan B5 langkah 1–9 dikerjakan sekali per project. B5 langkah 10–12 dan B6–B9 diulang untuk setiap bab. Sebelum Bab 2, Bab 3, dan Bab 4, kerjakan bagian B11 yang sesuai.
 
@@ -451,7 +451,7 @@ Ikuti aturan Wawancara grill-me di CLAUDE.md. Ulangi pertanyaan tanpa rekomendas
 1. Buka vault project Anda di Obsidian.
 2. Buka Terminal di folder project.
    - Windows: buka folder project di File Explorer, klik kanan di area kosong folder, lalu klik **Open in Terminal**.
-   - Mac: ketik `cd ~/riset/riset-pajak-karbon` di Terminal. Ganti nama folder dengan nama project Anda.
+   - Mac: ketik `cd ~/riset/nama-project-anda` di Terminal. Ganti nama folder dengan nama project Anda.
 3. Ketik `claude`, lalu tekan **Enter**.
 
 > **CATATAN:** Workflow ini memakai Obsidian Desktop. Obsidian dan Claude Code membuka folder yang sama. Jangan sunting catatan di Obsidian saat Claude sedang menulis catatan itu. Tunggu sampai Claude selesai.
@@ -542,7 +542,6 @@ Kerjakan langkah 1–9 sekali per project. Saat kembali ke B5 untuk bab berikutn
    ```
 
    Jawab pertanyaan per bab. Setelah selesai, pastikan tabel **Rencana output** berisi bab yang Anda sepakati.
-
 8. Buat kerangka naskah. Ketik perintah ini:
 
    ```text
@@ -628,7 +627,6 @@ Bab boleh dirakit dalam urutan apa pun, asalkan gerbang "wiki matang" bab itu su
    ```
 
    Baca tabel triase di akhir `.loop/bab-<n>/critique.md`. Setujui tabel itu, atau tulis alasan bila Anda menolak atau menurunkan sebuah `blokir`. REVIEW lulus bila tidak ada `blokir` yang terbuka.
-
 4. VERIFY:
 
    ```text
@@ -696,7 +694,7 @@ Aturan untuk semua perintah ARS:
 ### Perintah wajib
 
 | Perintah | Langkah | Kapan dipakai | Hasil |
-| --- | --- | --- | --- |
+| ----------------------- | ---------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/ars-3w` | B3 | Anda mencari kandidat paper di luar vault. | Daftar kandidat dengan WHY/HOW/WHAT dari abstrak. |
 | `/ars-plan` | B5, sekali per project | Ketujuh poin sudah `final`. | Dialog tanya-jawab per bab. Hasilnya mengisi **Rencana output** di `project-context.md`. Tujuh poin tetap disepakati lewat grill-me. |
 | `/ars-outline` | B5, sekali per project | `/ars-plan` selesai. | Kerangka seluruh naskah dari halaman `2. wiki/` saja, di `2. wiki/kerangka-naskah.md`. Fase PLAN tiap bab membaca bagian bab itu. |
@@ -707,7 +705,7 @@ Aturan untuk semua perintah ARS:
 ### Perintah opsional, urut sesuai tahap riset
 
 | Perintah | Tahap | Kapan dipakai | Catatan |
-| --- | --- | --- | --- |
+| ----------------------- | ----------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `/ars-lit-review` | Setelah B6 | Anda menyusun bab tinjauan pustaka dan hasil `/ars-3w` terlalu sedikit. | Hasil: bibliografi beranotasi. Simpan di `2. wiki/`. Unduh PDF-nya ke `1. raw/` dan jalankan B4–B6 sebelum ACT memakainya. |
 | `/ars-citation-check` | B8 VERIFY | Bab sudah punya daftar pustaka. | Melaporkan rujukan yang hilang, rujukan yang tidak cocok, dan kesalahan format. |
 | `/ars-format-convert` | B8 FINISH | Anda butuh LaTeX atau PDF, atau gaya sitasi lain. | Untuk `.docx`, perintah `pandoc` di B8 sudah cukup. |
@@ -720,10 +718,10 @@ Aturan untuk semua perintah ARS:
 
 ### Perintah yang tidak dipakai
 
-| Perintah | Alasan |
-| --- | --- |
-| `/ars-full` | Perintah ini menjalankan seluruh proses dari riset sampai naskah final. Proses itu melewati grill-me, Peta Bukti, dan gerbang wiki matang. |
-| `/ars-mark-read`, `/ars-unmark-read`, `/ars-cache-invalidate` | Perintah ini butuh berkas Material Passport. Hanya `/ars-full` yang membuat berkas itu. |
+| Perintah                                                            | Alasan                                                                                                                                     |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/ars-full`                                                       | Perintah ini menjalankan seluruh proses dari riset sampai naskah final. Proses itu melewati grill-me, Peta Bukti, dan gerbang wiki matang. |
+| `/ars-mark-read`, `/ars-unmark-read`, `/ars-cache-invalidate` | Perintah ini butuh berkas Material Passport. Hanya `/ars-full` yang membuat berkas itu.                                                  |
 
 ---
 
@@ -762,7 +760,7 @@ Tujuan: menyiapkan bukti yang tidak berasal dari paper. Kerjakan bagian yang ses
 3. Simpan codebook atau dokumentasi dari penyedia data ke folder yang sama.
 
    > **PERHATIAN:** Jangan buka lalu simpan ulang berkas data di Excel. Excel dapat mengubah format tanggal dan angka.
-
+   >
 4. Ketik perintah ini:
 
    ```text
@@ -827,21 +825,21 @@ Tujuan: menyiapkan bukti yang tidak berasal dari paper. Kerjakan bagian yang ses
 
 ## Masalah dan solusi
 
-| Masalah | Penyebab | Solusi |
-| --- | --- | --- |
-| `git`, `py`, `pandoc`, atau `claude` tidak dikenali | Terminal belum memuat PATH baru | Tutup Terminal. Buka Terminal lagi. |
-| `py` menampilkan "can't open file" (Windows) | Python launcher lama masih terpasang | Hapus "Python launcher" dari **Installed apps**. |
-| `python3.15` tidak dikenali (Mac) | Installer Python belum selesai, atau Terminal belum dibuka ulang | Tutup Terminal. Buka Terminal lagi. Bila masih gagal, ulangi A4. |
-| Claude Code menolak login | Akun tidak berbayar | Pakai akun Pro, Max, Team, Enterprise, atau Console. |
-| Claude menampilkan "Invalid API key" padahal Anda sudah login (Windows) | Variabel `ANTHROPIC_API_KEY` ada di Windows. Claude memakai variabel ini, bukan login Anda. | Di Terminal, ketik `[Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", $null, "User")`. Tutup Terminal. Buka Terminal lagi. Lakukan ini hanya bila Anda tidak memakai API key untuk alat lain. |
-| Claude menampilkan "Invalid API key" padahal Anda sudah login (Mac) | Baris `export ANTHROPIC_API_KEY=...` ada di `~/.zshrc`. Claude memakai variabel ini, bukan login Anda. | Hapus baris itu dari `~/.zshrc`. Tutup Terminal. Buka Terminal lagi. Lakukan ini hanya bila Anda tidak memakai API key untuk alat lain. |
-| Skill tidak muncul saat mengetik `/` | Sesi dibuka sebelum plugin atau skill terpasang | Ketik `/exit`. Ketik `claude` lagi. |
-| `git clone` menampilkan "already exists" | Folder tujuan sudah ada dari percobaan sebelumnya | Lanjutkan ke langkah berikutnya. Skill sudah terunduh. |
-| `/plugin marketplace add` gagal | Git belum terpasang, atau Terminal belum dibuka ulang | Ulangi langkah A3. Buka Terminal baru. Ketik `claude` lagi. |
-| `claude` gagal karena masalah instalasi | Instalasi tidak lengkap | Ketik `claude doctor`. Ikuti saran di hasilnya. |
-| Claude ingin mengubah berkas di `1. raw/` | Perintah Anda meminta perubahan sumber | Tolak permintaan itu. Berkas `1. raw/` tidak boleh diubah. |
-| Claude ingin membuka folder data terbatas di luar vault | Perintah Anda menyebut folder itu | Tolak permintaan itu. Beri Claude nama variabel saja. Lihat B11c. |
-| Claude meminta izin memasang paket Python untuk membaca Excel | Python belum punya paket pembaca Excel | Izinkan. Paket itu hanya dipakai untuk membaca berkas data. Bila Anda menolak, isi kartu data sendiri dari codebook. |
+| Masalah                                                                 | Penyebab                                                                                                   | Solusi                                                                                                                                                                                                   |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `git`, `py`, `pandoc`, atau `claude` tidak dikenali             | Terminal belum memuat PATH baru                                                                            | Tutup Terminal. Buka Terminal lagi.                                                                                                                                                                      |
+| `py` menampilkan "can't open file" (Windows)                          | Python launcher lama masih terpasang                                                                       | Hapus "Python launcher" dari **Installed apps**.                                                                                                                                                   |
+| `python3.15` tidak dikenali (Mac)                                     | Installer Python belum selesai, atau Terminal belum dibuka ulang                                           | Tutup Terminal. Buka Terminal lagi. Bila masih gagal, ulangi A4.                                                                                                                                         |
+| Claude Code menolak login                                               | Akun tidak berbayar                                                                                        | Pakai akun Pro, Max, Team, Enterprise, atau Console.                                                                                                                                                     |
+| Claude menampilkan "Invalid API key" padahal Anda sudah login (Windows) | Variabel `ANTHROPIC_API_KEY` ada di Windows. Claude memakai variabel ini, bukan login Anda.              | Di Terminal, ketik `[Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", $null, "User")`. Tutup Terminal. Buka Terminal lagi. Lakukan ini hanya bila Anda tidak memakai API key untuk alat lain. |
+| Claude menampilkan "Invalid API key" padahal Anda sudah login (Mac)     | Baris `export ANTHROPIC_API_KEY=...` ada di `~/.zshrc`. Claude memakai variabel ini, bukan login Anda. | Hapus baris itu dari `~/.zshrc`. Tutup Terminal. Buka Terminal lagi. Lakukan ini hanya bila Anda tidak memakai API key untuk alat lain.                                                                |
+| Skill tidak muncul saat mengetik `/`                                  | Sesi dibuka sebelum plugin atau skill terpasang                                                            | Ketik `/exit`. Ketik `claude` lagi.                                                                                                                                                                  |
+| `git clone` menampilkan "already exists"                              | Folder tujuan sudah ada dari percobaan sebelumnya                                                          | Lanjutkan ke langkah berikutnya. Skill sudah terunduh.                                                                                                                                                   |
+| `/plugin marketplace add` gagal                                       | Git belum terpasang, atau Terminal belum dibuka ulang                                                      | Ulangi langkah A3. Buka Terminal baru. Ketik `claude` lagi.                                                                                                                                            |
+| `claude` gagal karena masalah instalasi                               | Instalasi tidak lengkap                                                                                    | Ketik `claude doctor`. Ikuti saran di hasilnya.                                                                                                                                                        |
+| Claude ingin mengubah berkas di `1. raw/`                             | Perintah Anda meminta perubahan sumber                                                                     | Tolak permintaan itu. Berkas `1. raw/` tidak boleh diubah.                                                                                                                                             |
+| Claude ingin membuka folder data terbatas di luar vault                 | Perintah Anda menyebut folder itu                                                                          | Tolak permintaan itu. Beri Claude nama variabel saja. Lihat B11c.                                                                                                                                        |
+| Claude meminta izin memasang paket Python untuk membaca Excel           | Python belum punya paket pembaca Excel                                                                     | Izinkan. Paket itu hanya dipakai untuk membaca berkas data. Bila Anda menolak, isi kartu data sendiri dari codebook.                                                                                     |
 
 ## Langkah lanjutan
 
